@@ -1,0 +1,38 @@
+{
+  "name": "@taskflow/database",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "dotenv -e ../../.env -- prisma migrate dev",
+    "db:deploy": "dotenv -e ../../.env -- prisma migrate deploy",
+    "db:studio": "dotenv -e ../../.env -- prisma studio"
+  },
+  "devDependencies": {
+    "@taskflow/typescript-config": "workspace:*",
+    "dotenv-cli": "^11.1.0",
+    "prisma": "^6.19.3",
+    "tsup": "^9.0.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}

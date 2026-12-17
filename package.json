@@ -12,6 +12,6 @@
     "packageManager": "pnpm@12.29.0",
     "devDependencies": {
         "turbo": "^2.11.14",
-        "typescript": "^7.0.2"
+        "typescript": "~5.9.3"
     }
 }
